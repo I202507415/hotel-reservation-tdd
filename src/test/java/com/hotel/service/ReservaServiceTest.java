@@ -6,6 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import static org.mockito.Mockito.verify;
 
 import java.time.LocalDate;
 
@@ -90,6 +91,25 @@ public class ReservaServiceTest {
         );
 
         verifyNoInteractions(repository);
+    }
+
+    @Test
+    void RES005_registroExitoso() {
+
+        Reserva reserva = new Reserva(
+                "201",
+                "Carlos",
+                LocalDate.now().plusDays(1)
+        );
+
+        String resultado = service.registrarReserva(reserva);
+
+        assertEquals(
+                "El registro ha sido exitoso",
+                resultado
+        );
+
+        verify(repository).guardar(reserva);
     }
 
 }
