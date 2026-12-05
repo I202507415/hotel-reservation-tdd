@@ -17,8 +17,7 @@ public class ReservaService {
             return "Ingrese una habitación valida";
         }
 
-        if (!reserva.getNombreCliente().matches("[\\p{L} ]*")
-                || reserva.getNombreCliente().replace(" ", "").length() < 4) {
+        if (!esNombreValido(reserva.getNombreCliente())) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
 
@@ -27,5 +26,10 @@ public class ReservaService {
 
     private boolean esHabitacionValida(String numeroHabitacion) {
         return numeroHabitacion.matches("[123][0-9]{2}");
+    }
+
+    private boolean esNombreValido(String nombreCliente) {
+        return nombreCliente.matches("[\\p{L} ]*")
+                && nombreCliente.replace(" ", "").length() >= 4;
     }
 }
