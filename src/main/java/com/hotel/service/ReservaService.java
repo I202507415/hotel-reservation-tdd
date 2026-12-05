@@ -15,12 +15,7 @@ public class ReservaService {
 
     public String registrarReserva(Reserva reserva) {
 
-        if (reserva.getNumeroHabitacion() == null
-                || reserva.getNumeroHabitacion().isBlank()
-                || reserva.getNombreCliente() == null
-                || reserva.getNombreCliente().isBlank()
-                || reserva.getFechaReserva() == null) {
-
+        if (tieneCamposVacios(reserva)) {
             return "Debe ingresar los datos requeridos";
         }
 
@@ -37,6 +32,14 @@ public class ReservaService {
         }
 
         return "";
+    }
+
+    private boolean tieneCamposVacios(Reserva reserva) {
+        return reserva.getNumeroHabitacion() == null
+                || reserva.getNumeroHabitacion().isBlank()
+                || reserva.getNombreCliente() == null
+                || reserva.getNombreCliente().isBlank()
+                || reserva.getFechaReserva() == null;
     }
 
     private boolean esHabitacionValida(String numeroHabitacion) {
