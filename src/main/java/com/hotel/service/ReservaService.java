@@ -3,6 +3,8 @@ package com.hotel.service;
 import com.hotel.model.Reserva;
 import com.hotel.repository.ReservaRepository;
 
+import java.time.LocalDate;
+
 public class ReservaService {
 
     private final ReservaRepository repository;
@@ -19,6 +21,10 @@ public class ReservaService {
 
         if (!esNombreValido(reserva.getNombreCliente())) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
+        if (!reserva.getFechaReserva().isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
         }
 
         return "";
