@@ -36,13 +36,17 @@ public class ReservaService {
         return "El registro ha sido exitoso";
     }
 
+
     private boolean tieneCamposVacios(Reserva reserva) {
-        return reserva.getNumeroHabitacion() == null
-                || reserva.getNumeroHabitacion().isBlank()
-                || reserva.getNombreCliente() == null
-                || reserva.getNombreCliente().isBlank()
+        return esCampoVacio(reserva.getNumeroHabitacion())
+                || esCampoVacio(reserva.getNombreCliente())
                 || reserva.getFechaReserva() == null;
     }
+
+    private boolean esCampoVacio(String valor) {
+        return valor == null || valor.isBlank();
+    }
+
 
     private boolean esHabitacionValida(String numeroHabitacion) {
         return numeroHabitacion.matches("[123][0-9]{2}");
