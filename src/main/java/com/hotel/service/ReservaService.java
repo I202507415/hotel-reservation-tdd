@@ -15,6 +15,15 @@ public class ReservaService {
 
     public String registrarReserva(Reserva reserva) {
 
+        if (reserva.getNumeroHabitacion() == null
+                || reserva.getNumeroHabitacion().isBlank()
+                || reserva.getNombreCliente() == null
+                || reserva.getNombreCliente().isBlank()
+                || reserva.getFechaReserva() == null) {
+
+            return "Debe ingresar los datos requeridos";
+        }
+
         if (!esHabitacionValida(reserva.getNumeroHabitacion())) {
             return "Ingrese una habitación valida";
         }
