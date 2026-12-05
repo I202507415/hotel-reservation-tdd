@@ -73,4 +73,23 @@ public class ReservaServiceTest {
         verifyNoInteractions(repository);
     }
 
+    @Test
+    void RES004_camposObligatoriosVacios() {
+
+        Reserva reserva = new Reserva(
+                "",
+                "Carlos",
+                LocalDate.now().plusDays(1)
+        );
+
+        String resultado = service.registrarReserva(reserva);
+
+        assertEquals(
+                "Debe ingresar los datos requeridos",
+                resultado
+        );
+
+        verifyNoInteractions(repository);
+    }
+
 }
