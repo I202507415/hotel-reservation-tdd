@@ -13,10 +13,14 @@ public class ReservaService {
 
     public String registrarReserva(Reserva reserva) {
 
-        if (!reserva.getNumeroHabitacion().matches("[123][0-9]{2}")) {
+        if (!esHabitacionValida(reserva.getNumeroHabitacion())) {
             return "Ingrese una habitación valida";
         }
 
         return "";
+    }
+
+    private boolean esHabitacionValida(String numeroHabitacion) {
+        return numeroHabitacion.matches("[123][0-9]{2}");
     }
 }
