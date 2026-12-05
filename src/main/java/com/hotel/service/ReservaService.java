@@ -31,7 +31,9 @@ public class ReservaService {
             return "Debe ingresar una fecha valida";
         }
 
-        return "";
+        repository.guardar(reserva);
+
+        return "El registro ha sido exitoso";
     }
 
     private boolean tieneCamposVacios(Reserva reserva) {
