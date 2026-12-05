@@ -54,4 +54,23 @@ public class ReservaServiceTest {
         verifyNoInteractions(repository);
     }
 
+    @Test
+    void RES003_fechaReservaInvalida() {
+
+        Reserva reserva = new Reserva(
+                "101",
+                "Carlos",
+                LocalDate.now().minusDays(1)
+        );
+
+        String resultado = service.registrarReserva(reserva);
+
+        assertEquals(
+                "Debe ingresar una fecha valida",
+                resultado
+        );
+
+        verifyNoInteractions(repository);
+    }
+
 }
