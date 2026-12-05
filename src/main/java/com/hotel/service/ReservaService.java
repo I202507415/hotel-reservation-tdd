@@ -23,7 +23,7 @@ public class ReservaService {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
 
-        if (!reserva.getFechaReserva().isAfter(LocalDate.now())) {
+        if (!esFechaValida(reserva.getFechaReserva())) {
             return "Debe ingresar una fecha valida";
         }
 
@@ -37,5 +37,9 @@ public class ReservaService {
     private boolean esNombreValido(String nombreCliente) {
         return nombreCliente.matches("[\\p{L} ]*")
                 && nombreCliente.replace(" ", "").length() >= 4;
+    }
+
+    private boolean esFechaValida(LocalDate fechaReserva) {
+        return fechaReserva.isAfter(LocalDate.now());
     }
 }
